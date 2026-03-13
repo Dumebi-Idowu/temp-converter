@@ -11,19 +11,19 @@ pipeline {
         stage('Setup') {
             steps {
                 echo 'Checking Python version...'
-                bat 'python --version'
+                sh 'python3 --version'
             }
         }
         stage('Test') {
             steps {
                 echo 'Running tests...'
-                bat 'python -m pytest test_converter.py -v'
+                sh 'pip install pytest --break-system-packages && python3 -m pytest test_converter.py -v'
             }
         }
     }
 
     post {
-        success { echo 'All tests passed!' }
+        success { echo 'All tests passed! ✅' }
         failure { echo 'Tests failed. Check the logs.' }
     }
 }
