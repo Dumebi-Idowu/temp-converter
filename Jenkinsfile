@@ -10,14 +10,18 @@ pipeline {
         }
         stage('Setup') {
             steps {
-                echo 'Checking Python version...'
-                sh 'python3 --version'
+                echo 'Installing Python and pytest...'
+                sh '''
+                    apt-get update -y
+                    apt-get install -y python3 python3-pip
+                    pip3 install pytest --break-system-packages
+                '''
             }
         }
         stage('Test') {
             steps {
                 echo 'Running tests...'
-                sh 'pip install pytest --break-system-packages && python3 -m pytest test_converter.py -v'
+                sh 'python3 -m pytest test_converter.py -v'
             }
         }
     }
